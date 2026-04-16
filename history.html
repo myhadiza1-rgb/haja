@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our History — Ghana Rising</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --red: #CE1126;
+      --gold: #FCD116;
+      --green: #006B3F;
+      --black: #080808;
+      --cream: #FAF6EE;
+      --dark: #111;
+      --card: #141414;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(8, 8, 8, .92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(252, 209, 22, .1);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: .12em;
+      color: var(--cream);
+    }
+
+    .logo-text em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: rgba(250, 246, 238, .6);
+      text-decoration: none;
+      padding: 8px 13px;
+      position: relative;
+      transition: color .2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      left: 13px;
+      right: 13px;
+      height: 1.5px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform .25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.act {
+      color: var(--gold);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.act::after {
+      transform: scaleX(1);
+    }
+
+    .hbg {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hbg span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--cream);
+    }
+
+    .mob-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 300;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .mob-menu.open {
+      display: flex;
+    }
+
+    .mob-menu a {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      color: var(--cream);
+      text-decoration: none;
+    }
+
+    .mob-menu a:hover {
+      color: var(--gold);
+    }
+
+    .mob-close {
+      position: absolute;
+      top: 22px;
+      right: 30px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--cream);
+    }
+
+    .ribbon {
+      display: flex;
+      height: 5px;
+    }
+
+    .ribbon span {
+      flex: 1;
+    }
+
+    .ribbon span:nth-child(1) {
+      background: var(--red);
+    }
+
+    .ribbon span:nth-child(2) {
+      background: var(--gold);
+    }
+
+    .ribbon span:nth-child(3) {
+      background: var(--green);
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    section {
+      padding: 96px 0;
+    }
+
+    .lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .lbl::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .ttl {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    .sub {
+      font-size: .94rem;
+      line-height: 1.72;
+      color: rgba(250, 246, 238, .6);
+      max-width: 600px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--black);
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 14px 30px;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all .25s;
+    }
+
+    .btn-gold:hover {
+      background: #e6bc00;
+      transform: translateY(-2px);
+    }
+
+    .btn-gold svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--black);
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(250, 246, 238, .25);
+      color: var(--cream);
+      font-weight: 500;
+      font-size: .8rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 14px 30px;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all .25s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-ghost svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .8s, transform .8s;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .d1 {
+      transition-delay: .1s;
+    }
+
+    .d2 {
+      transition-delay: .2s;
+    }
+
+    .d3 {
+      transition-delay: .3s;
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 156px 0 80px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+    }
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('/images/ool.webp') center/cover no-repeat;
+    }
+
+    .page-hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 8, 8, 0.4) 0%, rgba(8, 8, 8, 0.8) 100%);
+    }
+
+    .page-hero-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      display: flex;
+    }
+
+    .page-hero-top span {
+      flex: 1;
+    }
+
+    .page-hero-top span:nth-child(1) {
+      background: var(--red);
+    }
+
+    .page-hero-top span:nth-child(2) {
+      background: var(--gold);
+    }
+
+    .page-hero-top span:nth-child(3) {
+      background: var(--green);
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .ph-chapter {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 14px;
+    }
+
+    .ph-chapter::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: .92;
+      letter-spacing: -.025em;
+    }
+
+    .page-title span {
+      color: var(--gold);
+    }
+
+    .page-intro {
+      font-size: 1.08rem;
+      line-height: 1.78;
+      color: rgba(250, 246, 238, .65);
+      max-width: 640px;
+      margin-top: 20px;
+    }
+
+    /* KINGDOM CARDS */
+    .kingdoms {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 52px;
+    }
+
+    .kcard {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      aspect-ratio: 3/4;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .kcard-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.55) saturate(1.1);
+      transition: filter .5s, transform .5s;
+    }
+
+    .kcard:hover .kcard-img {
+      filter: brightness(.7) saturate(1.2);
+      transform: scale(1.03);
+    }
+
+    .kcard-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(8, 8, 8, .92) 0%, rgba(8, 8, 8, .2) 60%, transparent 100%);
+    }
+
+    .kcard-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 28px 24px;
+    }
+
+    .kcard-era {
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .kcard h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .kcard p {
+      font-size: .82rem;
+      line-height: 1.55;
+      color: rgba(250, 246, 238, .65);
+    }
+
+    .kcard-icon {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      background: rgba(8, 8, 8, .7);
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kcard-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* TIMELINE */
+    .timeline {
+      position: relative;
+      margin-top: 60px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, rgba(252, 209, 22, .05), rgba(252, 209, 22, .3) 20%, rgba(252, 209, 22, .3) 80%, rgba(252, 209, 22, .05));
+    }
+
+    .tl-row {
+      display: grid;
+      grid-template-columns: 1fr 80px 1fr;
+      margin-bottom: 56px;
+      align-items: start;
+    }
+
+    .tl-content {
+      padding: 28px 30px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+
+    .tl-content:hover {
+      background: #1a1a1a;
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+    }
+
+    .tl-right .tl-content {
+      grid-column: 3;
+    }
+
+    .tl-left .tl-content {
+      grid-column: 1;
+    }
+
+    .tl-mid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 18px;
+    }
+
+    .tl-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid var(--black);
+      box-shadow: 0 0 0 3px rgba(252, 209, 22, .3);
+    }
+
+    .tl-year-lbl {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .8rem;
+      color: var(--gold);
+      letter-spacing: .08em;
+      margin-top: 6px;
+    }
+
+    .era-pill {
+      display: inline-block;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .ep-pre {
+      background: rgba(0, 107, 63, .2);
+      color: #7ee8a2;
+      border: 1px solid rgba(0, 107, 63, .3);
+    }
+
+    .ep-col {
+      background: rgba(206, 17, 38, .18);
+      color: #f87f8a;
+      border: 1px solid rgba(206, 17, 38, .25);
+    }
+
+    .ep-ind {
+      background: rgba(252, 209, 22, .15);
+      color: #fcd116;
+      border: 1px solid rgba(252, 209, 22, .25);
+    }
+
+    .ep-rep {
+      background: rgba(255, 255, 255, .08);
+      color: rgba(250, 246, 238, .75);
+      border: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .tl-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .tl-content p {
+      font-size: .84rem;
+      line-height: 1.62;
+      color: rgba(250, 246, 238, .6);
+    }
+
+    .tl-img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 2px;
+      margin-bottom: 14px;
+      filter: brightness(.75);
+    }
+
+    /* INDEPENDENCE MOMENT */
+    .ind-moment {
+      background: var(--black);
+      padding: 120px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ind-moment::before {
+      content: '1957';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28vw;
+      color: rgba(252, 209, 22, .03);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .ind-moment-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .ind-img {
+      width: 100%;
+      max-width: 700px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 3px;
+      margin: 40px auto 0;
+      display: block;
+      filter: brightness(.75) sepia(10%);
+    }
+
+    .ind-caption {
+      font-size: .75rem;
+      color: rgba(250, 246, 238, .35);
+      margin-top: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    /* QUOTE */
+    .hist-q {
+      background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+      padding: 96px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(252, 209, 22, .2);
+      border-bottom: 1px solid rgba(252, 209, 22, .2);
+    }
+
+    .hist-q::before {
+      content: '';
+      position: absolute;
+      top: -70px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: rgba(252, 209, 22, .08);
+    }
+
+    .hist-q blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.28;
+      max-width: 820px;
+      margin: 0 auto 20px;
+      color: var(--gold);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hist-q blockquote::before {
+      content: '\201C';
+      font-size: 9rem;
+      color: var(--gold);
+      opacity: .15;
+      position: absolute;
+      top: -50px;
+      left: -10px;
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+    }
+
+    .hist-q cite {
+      font-size: .8rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(250, 246, 238, .75);
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hist-q cite em {
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+      font-style: normal;
+    }
+
+    /* CONSTITUTION */
+    .const-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(280px, 1fr));
+      gap: 60px;
+      margin-top: 52px;
+      align-items: start;
+    }
+
+    .const-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .const-text p {
+      font-size: .9rem;
+      line-height: 1.7;
+      color: rgba(250, 246, 238, .63);
+      margin-bottom: 14px;
+    }
+
+    .mini-tl {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .mi {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+    }
+
+    .mi:last-child {
+      border-bottom: none;
+    }
+
+    .mi-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      min-width: 65px;
+    }
+
+    .mi-text {
+      font-size: .84rem;
+      line-height: 1.5;
+      color: rgba(250, 246, 238, .63);
+    }
+
+    .const-side {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 3px;
+      padding: 32px;
+    }
+
+    .const-side h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--gold);
+    }
+
+    .principle {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 18px;
+      align-items: flex-start;
+    }
+
+    .p-ico {
+      width: 36px;
+      height: 36px;
+      background: rgba(206, 17, 38, .15);
+      border: 1px solid rgba(206, 17, 38, .3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .p-ico svg {
+      width: 17px;
+      height: 17px;
+      stroke: #CE1126;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .p-txt {
+      font-size: .86rem;
+      line-height: 1.54;
+      color: rgba(250, 246, 238, .68);
+    }
+
+    .p-txt strong {
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    /* PAGE NAV */
+    .page-nav-bar {
+      padding: 56px 0;
+      border-top: 1px solid rgba(255, 255, 255, .07);
+    }
+
+    .pnb-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .pnb-inner a.back {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: rgba(250, 246, 238, .55);
+      font-size: .85rem;
+      transition: color .2s;
+    }
+
+    .pnb-inner a.back:hover {
+      color: var(--gold);
+    }
+
+    .pnb-inner a.back svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    footer {
+      background: #040404;
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      padding: 40px 0 24px;
+    }
+
+    .ft-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ft-bottom p {
+      font-size: .77rem;
+      color: rgba(250, 246, 238, .28);
+    }
+
+    .flag-mini {
+      display: flex;
+      height: 4px;
+      width: 54px;
+    }
+
+    .flag-mini span {
+      flex: 1;
+    }
+
+    .flag-mini span:nth-child(1) {
+      background: var(--red);
+    }
+
+    .flag-mini span:nth-child(2) {
+      background: var(--gold);
+    }
+
+    .flag-mini span:nth-child(3) {
+      background: var(--green);
+    }
+
+    @media(max-width:960px) {
+      nav {
+        padding: 16px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hbg {
+        display: flex;
+      }
+
+      .kingdoms {
+        grid-template-columns: 1fr;
+      }
+
+      .tl-row {
+        grid-template-columns: 1fr;
+      }
+
+      .tl-mid {
+        flex-direction: row;
+        gap: 12px;
+        padding-top: 0;
+        margin-bottom: 12px;
+      }
+
+      .tl-content {
+        grid-column: 1 !important;
+      }
+
+      .timeline::before {
+        left: 24px;
+      }
+
+      .const-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wrap {
+        padding: 0 20px;
+      }
+
+      section {
+        padding: 64px 0;
+      }
+    }
+
+    @media(max-width:760px) {
+      .const-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="mob-menu" id="mobMenu">
+    <button class="mob-close" onclick="document.getElementById('mobMenu').classList.remove('open')">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+    <a href="index.html">Home</a><a href="history.html">Our History</a><a href="unity.html">Unity</a>
+    <a href="symbols.html">Symbols</a><a href="heroes.html">National Heroes</a><a href="pledge.html">Pledge &amp;
+      Anthem</a>
+  </div>
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#FCD116">
+        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+      </svg>
+      <span class="logo-text">Ghana <em>Rising</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html" class="act">Our History</a></li>
+      <li><a href="unity.html">Unity</a></li>
+      <li><a href="symbols.html">Symbols</a></li>
+      <li><a href="heroes.html">National Heroes</a></li>
+      <li><a href="pledge.html">Pledge &amp; Anthem</a></li>
+    </ul>
+    <button class="hbg"
+      onclick="document.getElementById('mobMenu').classList.add('open')"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="ribbon"><span></span><span></span><span></span></div>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-top"><span></span><span></span><span></span></div>
+    <div class="wrap page-hero-content">
+      <!-- <span class="ph-chapter">Chapter One</span> -->
+      <h1 class="page-title">Our History.<br><span>Our Power.</span></h1>
+      <p class="page-intro">From ancient kingdoms forged in gold and iron, through the long darkness of colonialism, to
+        the blazing midnight of independence — Ghana's story is one of unbreakable human will and continental courage
+        that still resonates across the world.</p>
+    </div>
+  </div>
+
+  <!-- KINGDOMS -->
+  <section style="background:var(--black);">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="lbl">Ancient Foundations</span>
+        <h2 class="ttl">The Kingdoms That<br><span style="color:var(--gold)">Built a Nation</span></h2>
+        <p class="sub">Before colonialism, the land we call Ghana was home to some of Africa's most sophisticated,
+          powerful, and culturally rich civilisations. These kingdoms are our bedrock.</p>
+      </div>
+      <div class="kingdoms">
+
+        <a href="#" class="kcard reveal d1">
+          <img class="kcard-img"
+            src="/images/OIP (26).webp"
+            alt="Ashanti Kingdom"
+            onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Flag_of_Ghana.svg/400px-Flag_of_Ghana.svg.png'">
+          <div class="kcard-overlay"></div>
+          <div class="kcard-icon">
+            <svg viewBox="0 0 24 24">
+              <polygon
+                points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+            </svg>
+          </div>
+          <div class="kcard-body">
+            <div class="kcard-era">c. 1670 – 1902 AD</div>
+            <h3>The Ashanti Confederacy</h3>
+            <p>One of West Africa's mightiest empires. The Ashanti Confederacy, forged by Osei Tutu I and the spiritual
+              architect Okomfo Anokye, commanded vast military power and traded gold across the continent. The Golden
+              Stool remains the sacred soul of Ashanti identity.</p>
+          </div>
+        </a>
+
+        <a href="#" class="kcard reveal d2">
+          <img class="kcard-img"
+            src="/images/download (9).webp"
+            alt="Dagbon Kingdom"
+            onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Flag_of_Ghana.svg/400px-Flag_of_Ghana.svg.png'">
+          <div class="kcard-overlay"></div>
+          <div class="kcard-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9,22 9,12 15,12 15,22" />
+            </svg>
+          </div>
+          <div class="kcard-body">
+            <div class="kcard-era">c. 1100s – Present</div>
+            <h3>The Kingdom of Dagbon</h3>
+            <p>One of Ghana's oldest surviving traditional states, rooted in the Volta basin. The Kingdom of Dagbon, led
+              by the Ya-Na, has preserved its governance traditions, complex oral histories, and ceremonial culture for
+              over eight centuries of unbroken continuity.</p>
+          </div>
+        </a>
+
+        <a href="#" class="kcard reveal d3">
+          <img class="kcard-img"
+            src="/images/download (7).webp"
+            alt="Fante Confederation"
+            onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Flag_of_Ghana.svg/400px-Flag_of_Ghana.svg.png'">
+          <div class="kcard-overlay"></div>
+          <div class="kcard-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+          </div>
+          <div class="kcard-body">
+            <div class="kcard-era">c. 1700s – 1874</div>
+            <h3>The Fante Confederation</h3>
+            <p>A coastal alliance of Akan-speaking peoples who formed Africa's earliest constitutional confederacies in
+              1868 — complete with a written constitution, a system of education, and representative governance, decades
+              before formal independence movements emerged.</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section style="background:var(--dark);">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="lbl">Through the Ages</span>
+        <h2 class="ttl">A Timeline of <span style="color:var(--gold)">Ghana's Journey</span></h2>
+        <p class="sub">From the rise of the great kingdoms to the birth of the Fourth Republic — every chapter shapes
+          who we are today.</p>
+      </div>
+      <div class="timeline">
+
+        <div class="tl-row tl-right reveal">
+          <div style="grid-column:1;"></div>
+          <div class="tl-mid">
+            <div class="tl-dot" style="background:var(--green);"></div>
+            <div class="tl-year-lbl">1670</div>
+          </div>
+          <div class="tl-content">
+            <span class="era-pill ep-pre">Pre-Colonial</span>
+            <h3>Osei Tutu Founds the Ashanti Confederacy</h3>
+            <p>With the Golden Stool as the symbol of unity, Osei Tutu I consolidates the Ashanti clans at Kumasi,
+              establishing one of Africa's greatest empires. The Confederacy would dominate West African trade and
+              politics for over two centuries, commanding respect and often fear across the continent.</p>
+          </div>
+        </div>
+
+        <div class="tl-row tl-left reveal">
+          <div class="tl-content">
+            <img class="tl-img"
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Cape_Coast_Castle_Ghana.jpg/640px-Cape_Coast_Castle_Ghana.jpg"
+              alt="Cape Coast Castle" onerror="this.style.display='none'">
+            <span class="era-pill ep-col">Colonial Era</span>
+            <h3>Britain Declares the Gold Coast a Colony</h3>
+            <p>Following decades of trading posts and treaties, Britain formally declares the Gold Coast a Crown Colony
+              in 1874, imposing administration over coastal territories. The interior Ashanti territories resist for
+              decades more, maintaining remarkable independence through skilled diplomacy and military strength.</p>
+          </div>
+          <div class="tl-mid">
+            <div class="tl-dot" style="background:var(--red);"></div>
+            <div class="tl-year-lbl">1874</div>
+          </div>
+          <div style="grid-column:3;"></div>
+        </div>
+
+        <div class="tl-row tl-right reveal">
+          <div style="grid-column:1;"></div>
+          <div class="tl-mid">
+            <div class="tl-dot" style="background:var(--red);"></div>
+            <div class="tl-year-lbl">1900</div>
+          </div>
+          <div class="tl-content">
+            <img class="tl-img"
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Yaa_Asantewaa.jpg/640px-Yaa_Asantewaa.jpg"
+              alt="Yaa Asantewaa" onerror="this.style.display='none'">
+            <span class="era-pill ep-col">Resistance</span>
+            <h3>Yaa Asantewaa Leads the War of the Golden Stool</h3>
+            <p>When the British Governor demanded the Golden Stool, the sacred symbol of Ashanti sovereignty, Queen
+              Mother Yaa Asantewaa of Ejisu gave her legendary speech: "If you men will not do it, then we women will."
+              She led the last major Ashanti uprising against the British — one of Africa's most celebrated acts of
+              anti-colonial defiance.</p>
+          </div>
+        </div>
+
+        <div class="tl-row tl-left reveal">
+          <div class="tl-content">
+            <span class="era-pill ep-ind">Awakening</span>
+            <h3>The Big Six &amp; The UGCC Founded</h3>
+            <p>The United Gold Coast Convention is formed in 1947. When the colonial government arrests six of its
+              leaders in 1948 — among them J.B. Danquah and Kwame Nkrumah — following post-war protests, they become the
+              "Big Six" and national heroes overnight. The demand for "Self Government Now" galvanises an entire
+              generation.</p>
+          </div>
+          <div class="tl-mid">
+            <div class="tl-dot" style="background:var(--gold);"></div>
+            <div class="tl-year-lbl">1947–48</div>
+          </div>
+          <div style="grid-column:3;"></div>
+        </div>
+
+        <div class="tl-row tl-right reveal">
+          <div style="grid-column:1;"></div>
+          <div class="tl-mid">
+            <div class="tl-dot"
+              style="background:var(--gold);box-shadow:0 0 0 6px rgba(252,209,22,.35);width:20px;height:20px;"></div>
+            <div class="tl-year-lbl" style="color:#fff;font-size:1rem;">1957</div>
+          </div>
+          <div class="tl-content" style="border-color:rgba(252,209,22,.25);background:rgba(252,209,22,.04);">
+            <img class="tl-img"
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Kwame_Nkrumah_1961.jpg/640px-Kwame_Nkrumah_1961.jpg"
+              alt="Nkrumah Independence" onerror="this.style.display='none'">
+            <span class="era-pill ep-ind">★ Independence</span>
+            <h3>March 6 — Ghana Is Born</h3>
+            <p>At midnight on March 6, 1957, before hundreds of thousands gathered at the Old Polo Ground in Accra,
+              Kwame Nkrumah declares independence. "At long last the battle has ended!" he announces. Ghana becomes the
+              first Black African nation south of the Sahara to gain independence. The continent trembles with hope.
+              Nkrumah's declaration inspires independence movements across Africa, accelerating decolonisation by
+              decades.</p>
+          </div>
+        </div>
+
+        <div class="tl-row tl-left reveal">
+          <div class="tl-content">
+            <span class="era-pill ep-rep">Republic</span>
+            <h3>Ghana Becomes a Republic — Nkrumah as First President</h3>
+            <p>On July 1, 1960, Ghana severs its last constitutional tie to Britain, becoming a republic with Nkrumah as
+              its first President. The country pursues a policy of Pan-Africanism, Non-Alignment, and African socialism,
+              hosting liberation movements from across the continent and championing the creation of the Organisation of
+              African Unity.</p>
+          </div>
+          <div class="tl-mid">
+            <div class="tl-dot" style="background:var(--cream);"></div>
+            <div class="tl-year-lbl">1960</div>
+          </div>
+          <div style="grid-column:3;"></div>
+        </div>
+
+        <div class="tl-row tl-right reveal">
+          <div style="grid-column:1;"></div>
+          <div class="tl-mid">
+            <div class="tl-dot" style="background:var(--green);"></div>
+            <div class="tl-year-lbl">1992</div>
+          </div>
+          <div class="tl-content">
+            <span class="era-pill ep-rep">Democracy</span>
+            <h3>The Fourth Republic &amp; Ghana's Democratic Era</h3>
+            <p>A new democratic constitution is adopted in 1992, ushering in the Fourth Republic with multiparty
+              democracy, an independent judiciary, and guaranteed fundamental rights. Ghana has since conducted eight
+              successive peaceful elections and multiple transfers of power between competing parties, cementing its
+              reputation as Africa's most reliable democracy and a model for the continent.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INDEPENDENCE MOMENT -->
+  <div class="ind-moment">
+    <div class="wrap ind-moment-inner">
+      <div class="reveal">
+        <span class="lbl" style="justify-content:center;">The Midnight Moment</span>
+        <h2 class="ttl" style="text-align:center;">The Night That<br><span style="color:var(--gold)">Changed
+            Africa</span></h2>
+        <p class="sub" style="text-align:center;margin:0 auto;max-width:700px;">When the Union Jack was lowered and the
+          Black Star Flag was raised at midnight on March 6, 1957, it was not just a Ghanaian moment. It was a
+          pan-African earthquake that told every colonised people on earth: <em>freedom is not a gift — it is a
+            birthright.</em></p>
+      </div>
+      <img class="ind-img reveal d2"
+        src="/images/ju.jpg"
+        alt="Ghana Independence Arch, Accra"
+        onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Flag_of_Ghana.svg/640px-Flag_of_Ghana.svg.png';this.style.objectFit='contain';this.style.background='#111'">
+      <p class="ind-caption">Independence Arch · Black Star Square · Accra, Ghana</p>
+    </div>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="hist-q">
+    <div class="wrap">
+      <blockquote>"The independence of Ghana is meaningless unless it is linked up with the total liberation of Africa."
+      </blockquote>
+      <cite>— Kwame Nkrumah · Independence Declaration, March 6, 1957</cite>
+    </div>
+  </div>
+
+  <!-- CONSTITUTION -->
+  <section style="background:var(--dark);">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="lbl">Governance &amp; Law</span>
+        <h2 class="ttl">A Nation Built on <span style="color:var(--gold)">Principles</span></h2>
+      </div>
+      <div class="const-grid">
+        <div class="const-text reveal">
+          <h3>Constitutional Milestones</h3>
+          <p>Ghana has lived through four republics and several periods of military rule, yet in each case found its way
+            back to constitutional governance. This resilience is a defining feature of the Ghanaian national character
+            — democracy runs in the country's blood.</p>
+          <p>The 1992 Constitution — Ghana's current governing document — enshrines fundamental human rights, multiparty
+            democracy, an independent judiciary, press freedom, and the rule of law as non-negotiable principles of
+            national life.</p>
+          <div class="mini-tl">
+            <div class="mi">
+              <div class="mi-year">1957</div>
+              <div class="mi-text">First Constitution upon independence — Westminster parliamentary model inherited and
+                adapted</div>
+            </div>
+            <div class="mi">
+              <div class="mi-year">1960</div>
+              <div class="mi-text">Republican Constitution — Nkrumah becomes first President; Ghana severs
+                constitutional ties with Britain</div>
+            </div>
+            <div class="mi">
+              <div class="mi-year">1979</div>
+              <div class="mi-text">Third Republic Constitution — brief civilian rule under President Limann before
+                military interruption</div>
+            </div>
+            <div class="mi">
+              <div class="mi-year">1992</div>
+              <div class="mi-text">Fourth Republic Constitution — multiparty democracy, fundamental rights, independent
+                judiciary</div>
+            </div>
+            <div class="mi">
+              <div class="mi-year">2001</div>
+              <div class="mi-text">Ghana's first peaceful transfer of power between opposing parties — Rawlings to
+                Kufuor — a democratic milestone</div>
+            </div>
+          </div>
+        </div>
+        <div class="const-side reveal d2">
+          <h4>Founding Principles of the 1992 Constitution</h4>
+          <div class="principle">
+            <div class="p-ico"><svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg></div>
+            <div class="p-txt"><strong>Sovereignty of the People</strong> — All power belongs to the people of Ghana,
+              who exercise it through their elected representatives and directly through referenda.</div>
+          </div>
+          <div class="principle">
+            <div class="p-ico"><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg></div>
+            <div class="p-txt"><strong>Fundamental Human Rights</strong> — Every Ghanaian is guaranteed rights to life,
+              liberty, dignity, equality before the law, and freedom of expression.</div>
+          </div>
+          <div class="principle">
+            <div class="p-ico"><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
+              </svg></div>
+            <div class="p-txt"><strong>Rule of Law</strong> — No person, institution, or government stands above the law
+              of the land. All are subject equally to constitutional authority.</div>
+          </div>
+          <div class="principle">
+            <div class="p-ico"><svg viewBox="0 0 24 24">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22,4 12,14.01 9,11.01" />
+              </svg></div>
+            <div class="p-txt"><strong>Multi-Party Democracy</strong> — Free, fair, and regular elections are enshrined
+              as the sole legitimate means of governmental change.</div>
+          </div>
+          <div class="principle">
+            <div class="p-ico"><svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+              </svg></div>
+            <div class="p-txt"><strong>Decentralisation</strong> — Power is distributed through 16 regions and 260
+              districts, ensuring local governance and development reaches every community.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE NAV -->
+  <div class="page-nav-bar">
+    <div class="wrap">
+      <div class="pnb-inner">
+        <a href="index.html" class="back">
+          <svg viewBox="0 0 24 24">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12,19 5,12 12,5" />
+          </svg>
+          Back to Home
+        </a>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="heroes.html" class="btn-gold">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            Meet Our Heroes
+          </a>
+          <a href="unity.html" class="btn-ghost">
+            <svg viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            Explore Unity
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="ft-bottom">
+        <p>© 2024 Ghana Rising — Unity &amp; National Pride. For the People of Ghana.</p>
+        <div class="flag-mini"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible') }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+  </script>
+</body>
+
+</html>

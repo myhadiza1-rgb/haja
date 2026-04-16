@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>National Unity — Ghana Rising</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --red: #CE1126;
+      --gold: #FCD116;
+      --green: #006B3F;
+      --black: #080808;
+      --cream: #FAF6EE;
+      --dark: #111;
+      --card: #141414;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(8, 8, 8, .92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(252, 209, 22, .1);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: .12em;
+      color: var(--cream);
+    }
+
+    .logo-text em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: rgba(250, 246, 238, .6);
+      text-decoration: none;
+      padding: 8px 13px;
+      position: relative;
+      transition: color .2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      left: 13px;
+      right: 13px;
+      height: 1.5px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform .25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.act {
+      color: var(--gold);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.act::after {
+      transform: scaleX(1);
+    }
+
+    .hbg {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hbg span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--cream);
+    }
+
+    .mob-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 300;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .mob-menu.open {
+      display: flex;
+    }
+
+    .mob-menu a {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      color: var(--cream);
+      text-decoration: none;
+    }
+
+    .mob-menu a:hover {
+      color: var(--gold);
+    }
+
+    .mob-close {
+      position: absolute;
+      top: 22px;
+      right: 30px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--cream);
+    }
+
+    .ribbon {
+      display: flex;
+      height: 5px;
+    }
+
+    .ribbon span {
+      flex: 1;
+    }
+
+    .ribbon span:nth-child(1) {
+      background: var(--red);
+    }
+
+    .ribbon span:nth-child(2) {
+      background: var(--gold);
+    }
+
+    .ribbon span:nth-child(3) {
+      background: var(--green);
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    section {
+      padding: 96px 0;
+    }
+
+    .lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .lbl::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    .ttl {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    .sub {
+      font-size: .94rem;
+      line-height: 1.72;
+      color: rgba(250, 246, 238, .6);
+      max-width: 580px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--black);
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 14px 30px;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all .25s;
+    }
+
+    .btn-gold:hover {
+      background: #e6bc00;
+    }
+
+    .btn-gold svg,
+    .btn-ghost svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(250, 246, 238, .25);
+      color: var(--cream);
+      font-weight: 500;
+      font-size: .8rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 14px 30px;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all .25s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .8s, transform .8s;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .d1 {
+      transition-delay: .1s;
+    }
+
+    .d2 {
+      transition-delay: .2s;
+    }
+
+    .d3 {
+      transition-delay: .3s;
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 156px 0 80px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+    }
+
+    .ph-bg {
+      position: absolute;
+      inset: 0;
+      background: url('/images/download.webp') center/cover no-repeat;
+      filter: brightness(.22) saturate(1.3);
+    }
+
+    .ph-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 107, 63, .15) 0%, transparent 60%), linear-gradient(180deg, transparent 40%, var(--black) 100%);
+    }
+
+    .ph-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      display: flex;
+    }
+
+    .ph-top span {
+      flex: 1;
+    }
+
+    .ph-top span:nth-child(1) {
+      background: var(--red);
+    }
+
+    .ph-top span:nth-child(2) {
+      background: var(--gold);
+    }
+
+    .ph-top span:nth-child(3) {
+      background: var(--green);
+    }
+
+    .ph-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .ph-chap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+
+    .ph-chap::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--green);
+    }
+
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: .92;
+      letter-spacing: -.025em;
+    }
+
+    .page-title span {
+      color: var(--green);
+    }
+
+    .page-title .gold {
+      color: var(--gold);
+    }
+
+    /* STATS MOSAIC */
+    .mosaic {
+      background: rgba(0, 107, 63, .06);
+      border-bottom: 1px solid rgba(0, 107, 63, .15);
+      padding: 72px 0;
+    }
+
+    .mosaic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 48px;
+    }
+
+    .mc {
+      padding: 32px;
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid rgba(255, 255, 255, .06);
+      text-align: center;
+      transition: all .3s;
+    }
+
+    .mc:hover {
+      background: rgba(0, 107, 63, .1);
+    }
+
+    .mc-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.6rem;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .mc-lbl {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(250, 246, 238, .6);
+      margin-top: 5px;
+    }
+
+    .mc-txt {
+      font-size: .8rem;
+      color: rgba(250, 246, 238, .4);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* ETHNIC CARDS */
+    .eth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 52px;
+    }
+
+    .eth-card {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 0;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: all .3s;
+    }
+
+    .eth-card:hover {
+      transform: translateX(5px);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, .4);
+    }
+
+    .eth-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.75);
+    }
+
+    .eth-body {
+      padding: 22px 20px;
+    }
+
+    .eth-region {
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .eth-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .eth-card p {
+      font-size: .82rem;
+      line-height: 1.56;
+      color: rgba(250, 246, 238, .58);
+    }
+
+    /* LANGUAGE SECTION */
+    .lang-sec {
+      background: var(--dark);
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      padding: 80px 0;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      margin-top: 48px;
+    }
+
+    .lang-text p {
+      font-size: .9rem;
+      line-height: 1.7;
+      color: rgba(250, 246, 238, .63);
+      margin-bottom: 14px;
+    }
+
+    .lang-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ltag {
+      padding: 7px 15px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 20px;
+      font-size: .78rem;
+      font-weight: 500;
+      color: rgba(250, 246, 238, .7);
+      transition: all .2s;
+      cursor: default;
+    }
+
+    .ltag:hover {
+      background: rgba(252, 209, 22, .1);
+      border-color: rgba(252, 209, 22, .3);
+      color: var(--gold);
+    }
+
+    .ltag {
+      position: relative;
+    }
+
+    .ltag::after {
+      content: attr(data-greeting);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #FCD116;
+      color: #080808;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: .78rem;
+      font-weight: 600;
+      white-space: pre-line;
+      min-width: 240px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all .2s;
+      z-index: 100;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.5);
+      line-height: 1.6;
+    }
+
+    .ltag:hover::after {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lang-img-wrap {
+      position: relative;
+    }
+
+    .lang-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 3px;
+      filter: brightness(.78);
+    }
+
+    /* FESTIVALS */
+    .fest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 52px;
+    }
+
+    .fest-card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: all .3s;
+    }
+
+    .fest-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, .5);
+    }
+
+    .fest-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      filter: brightness(.75);
+      transition: filter .4s;
+    }
+
+    .fest-card:hover .fest-img {
+      filter: brightness(.9);
+    }
+
+    .fest-body {
+      padding: 22px;
+    }
+
+    .fest-tag {
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .fest-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .fest-card p {
+      font-size: .82rem;
+      line-height: 1.55;
+      color: rgba(250, 246, 238, .58);
+    }
+
+    .fest-period {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .74rem;
+      color: rgba(250, 246, 238, .36);
+      margin-top: 12px;
+    }
+
+    .fest-period svg {
+      width: 12px;
+      height: 12px;
+      stroke: rgba(250, 246, 238, .36);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* MOTTO */
+    .motto-sec {
+      background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+      padding: 96px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(252, 209, 22, .2);
+      border-bottom: 1px solid rgba(252, 209, 22, .2);
+    }
+
+    .motto-sec::before {
+      content: 'FREEDOM';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22vw;
+      color: rgba(252, 209, 22, .1);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .motto-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .motto-inner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .motto-inner p {
+      font-size: 1rem;
+      color: rgba(250, 246, 238, .75);
+      line-height: 1.72;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* PAN-AFRICA */
+    .pan-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-top: 60px;
+      align-items: start;
+    }
+
+    .pan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 24px;
+    }
+
+    .pan-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+    }
+
+    .pan-item:last-child {
+      border-bottom: none;
+    }
+
+    .pan-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(252, 209, 22, .1);
+      border: 1px solid rgba(252, 209, 22, .2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pan-ico svg {
+      width: 19px;
+      height: 19px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .pan-item-text {
+      font-size: .86rem;
+      line-height: 1.54;
+      color: rgba(250, 246, 238, .68);
+    }
+
+    .pan-visual {
+      background: linear-gradient(135deg, rgba(0, 107, 63, .06), rgba(206, 17, 38, .03));
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .pan-img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      filter: brightness(.7);
+    }
+
+    .pan-cap {
+      padding: 28px;
+    }
+
+    .pan-cap h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .pan-cap p {
+      font-size: .86rem;
+      line-height: 1.6;
+      color: rgba(250, 246, 238, .62);
+    }
+
+    .page-nav-bar {
+      padding: 56px 0;
+      border-top: 1px solid rgba(255, 255, 255, .07);
+    }
+
+    .pnb-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .pnb-inner a.back {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: rgba(250, 246, 238, .5);
+      font-size: .85rem;
+      transition: color .2s;
+    }
+
+    .pnb-inner a.back:hover {
+      color: var(--gold);
+    }
+
+    .pnb-inner a.back svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    footer {
+      background: #040404;
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      padding: 40px 0 24px;
+    }
+
+    .ft-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ft-bottom p {
+      font-size: .77rem;
+      color: rgba(250, 246, 238, .28);
+    }
+
+    .flag-mini {
+      display: flex;
+      height: 4px;
+      width: 54px;
+    }
+
+    .flag-mini span {
+      flex: 1;
+    }
+
+    .flag-mini span:nth-child(1) {
+      background: var(--red);
+    }
+
+    .flag-mini span:nth-child(2) {
+      background: var(--gold);
+    }
+
+    .flag-mini span:nth-child(3) {
+      background: var(--green);
+    }
+
+    @media(max-width:960px) {
+      nav {
+        padding: 16px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hbg {
+        display: flex;
+      }
+
+      .mosaic-grid,
+      .eth-grid,
+      .fest-grid,
+      .lang-grid,
+      .pan-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wrap {
+        padding: 0 20px;
+      }
+
+      section {
+        padding: 64px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="mob-menu" id="mobMenu">
+    <button class="mob-close" onclick="document.getElementById('mobMenu').classList.remove('open')">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+    <a href="index.html">Home</a><a href="history.html">Our History</a><a href="unity.html">Unity</a>
+    <a href="symbols.html">Symbols</a><a href="heroes.html">National Heroes</a><a href="pledge.html">Pledge &amp;
+      Anthem</a>
+  </div>
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#FCD116">
+        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+      </svg>
+      <span class="logo-text">Ghana <em>Rising</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="history.html">Our History</a></li>
+      <li><a href="unity.html" class="act">Unity</a></li>
+      <li><a href="symbols.html">Symbols</a></li>
+      <li><a href="heroes.html">National Heroes</a></li>
+      <li><a href="pledge.html">Pledge &amp; Anthem</a></li>
+    </ul>
+    <button class="hbg"
+      onclick="document.getElementById('mobMenu').classList.add('open')"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="ribbon"><span></span><span></span><span></span></div>
+
+  <div class="page-hero">
+    <div class="ph-bg"></div>
+    <div class="ph-top"><span></span><span></span><span></span></div>
+    <div class="wrap ph-content">
+      <!-- <span class="ph-chap">Chapter Two</span> -->
+      <h1 class="page-title">Many Voices,<br><span class="gold">One</span> <span>Ghana.</span></h1>
+      <p style="font-size:1.08rem;line-height:1.78;color:rgba(250,246,238,.65);max-width:640px;margin-top:20px;">Over
+        100 ethnic groups. More than 80 languages. Countless traditions, festivals, and stories spanning millennia. Yet
+        one flag, one anthem, one indivisible nation bound by the eternal promise of "Freedom and Justice."</p>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="mosaic">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="lbl">By the Numbers</span>
+        <h2 class="ttl">Ghana's <span style="color:var(--green)">Diversity in Figures</span></h2>
+      </div>
+      <div class="mosaic-grid">
+        <div class="mc reveal d1">
+          <div class="mc-num">100+</div>
+          <div class="mc-lbl">Ethnic Groups</div>
+          <div class="mc-txt">From Akan to Ewe, Dagomba to Ga — each group a vital thread in one national tapestry</div>
+        </div>
+        <div class="mc reveal d2">
+          <div class="mc-num">80+</div>
+          <div class="mc-lbl">Languages Spoken</div>
+          <div class="mc-txt">Including 11 government-sponsored languages alongside English as the official tongue</div>
+        </div>
+        <div class="mc reveal d3">
+          <div class="mc-num">16</div>
+          <div class="mc-lbl">Regions, One Republic</div>
+          <div class="mc-txt">From Upper West to Greater Accra — 16 regions united under one flag and one purpose</div>
+        </div>
+        <div class="mc reveal d1">
+          <div class="mc-num">3</div>
+          <div class="mc-lbl">Major Religions</div>
+          <div class="mc-txt">Christianity, Islam, and Traditional African Religion coexisting in remarkable harmony
+          </div>
+        </div>
+        <div class="mc reveal d2">
+          <div class="mc-num">200+</div>
+          <div class="mc-lbl">Annual Festivals</div>
+          <div class="mc-txt">Homowo, Damba, Odwira, Aboakyir — cultural celebrations that renew communal bonds</div>
+        </div>
+        <div class="mc reveal d3">
+          <div class="mc-num">1957</div>
+          <div class="mc-lbl">Shared Destiny</div>
+          <div class="mc-txt">All of Ghana's peoples chose one flag and one future on March 6, 1957</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ETHNIC GROUPS -->
+  <section style="background:var(--black);">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="lbl">The People</span>
+        <h2 class="ttl">Major <span style="color:var(--gold)">Ethnic Groups</span></h2>
+        <p class="sub">Each ethnic group brings unique traditions, wisdom, and gifts that together make Ghana greater
+          than the sum of its parts. Here are six of the nation's major peoples.</p>
+      </div>
+      <div class="eth-grid">
+        <div class="eth-card reveal d1">
+          <img class="eth-img"
+            src="/images/OIP (5).webp"
+            alt="Akan Kente" onerror="this.style.background='#CE1126'">
+          <div class="eth-body">
+            <div class="eth-region">Ashanti &amp; Southern Ghana</div>
+            <h3>Akan People</h3>
+            <p>The largest ethnic group (~47%), the Akan include the Ashanti, Fante, Bono, Akyem, and Kwahu. Renowned
+              for the Golden Stool, Kente cloth, the matrilineal heritage, and the profound Adinkra symbol system that
+              encodes their entire philosophy of life.</p>
+          </div>
+        </div>
+        <div class="eth-card reveal d2">
+          <img class="eth-img"
+            src="/images/j.webp"
+            alt="Ewe People" onerror="this.style.background='#FCD116'">
+          <div class="eth-body">
+            <div class="eth-region">Volta Region</div>
+            <h3>Ewe People</h3>
+            <p>Renowned for extraordinary drumming traditions, vibrant dance, and intricate Kente weaving independent of
+              the Akan tradition. The Ewe stretch across the Volta Region into Togo and Benin, carrying centuries of
+              rich oral poetry and proverb-based wisdom.</p>
+          </div>
+        </div>
+        <div class="eth-card reveal d1">
+          <img class="eth-img"
+            src="/images/2.webp"
+            alt="Ga-Adangbe" onerror="this.style.background='#006B3F'">
+          <div class="eth-body">
+            <div class="eth-region">Greater Accra Region</div>
+            <h3>Ga-Adangbe People</h3>
+            <p>Original inhabitants of the Accra coastal plains. The Ga-Adangbe celebrate the world-famous Homowo
+              festival — a harvest feast whose name means "hooting at hunger." Their deep maritime culture and poetic
+              oral tradition are central to Accra's identity.</p>
+          </div>
+        </div>
+        <div class="eth-card reveal d2">
+          <img class="eth-img"
+            src="/images/download (18).webp"
+            alt="Dagomba People" onerror="this.style.background='#8B0E1A'">
+          <div class="eth-body">
+            <div class="eth-region">Northern Region</div>
+            <h3>Dagomba People</h3>
+            <p>One of the most historically significant groups in northern Ghana. The Dagomba have a rich
+              Islamic-influenced court culture, spectacular Damba festivals with mounted cavalry displays, and
+              centuries-old chieftaincy institutions anchored by the authority of the Ya-Na.</p>
+          </div>
+        </div>
+        <div class="eth-card reveal d1">
+          <img class="eth-img"
+            src="/images/download.webp"
+            alt="Lobi People" onerror="this.style.background='#B89A00'">
+          <div class="eth-body">
+            <div class="eth-region">Upper West Region</div>
+            <h3>Lobi People</h3>
+            <p>Known for exceptional clay architecture — cylindrical compounds that are both fortress and home — and
+              intricate bronze castings. The Lobi represent a fiercely independent culture that maintained resistance to
+              external authority well into the 20th century.</p>
+          </div>
+        </div>
+        <div class="eth-card reveal d2">
+          <img class="eth-img"
+            src="/images/OIP (8).webp"
+            alt="Gonja People" onerror="this.style.background='#004028'">
+          <div class="eth-body">
+            <div class="eth-region">Northern Savannah</div>
+            <h3>Gonja People</h3>
+            <p>Inhabitants of the Northern Savannah with strong Islamic traditions, elaborate mounted cavalry festivals,
+              and a history of trade and diplomacy stretching back to the 16th century. The Gonjas have long been
+              masters of the transit routes linking north and south Ghana.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <div class="lang-sec">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="lbl">Communication &amp; Identity</span>
+        <h2 class="ttl">The Languages of <span style="color:var(--gold)">Ghana</span></h2>
+      </div>
+      <div class="lang-grid" style="grid-template-columns:1fr 1fr;gap:60px;align-items:start;">
+        <div class="lang-text reveal">
+          <p>Language is the primary carrier of culture, memory, and identity. Ghana's linguistic diversity is not a
+            barrier — it is a living library containing the accumulated wisdom of generations. With over 80 languages
+            spoken across the country, each tongue is a unique lens on the world.</p>
+          <p>English serves as the official language of government, education, and commerce, creating a shared national
+            bridge. But it is the local languages — Twi, Ewe, Dagbani, Ga, Hausa, Nzema, and dozens more — that carry
+            the true heartbeat of the nation.</p>
+          <p>The Government of Ghana officially supports 11 languages for literacy programmes and public communication,
+            ensuring that national identity can be expressed in the mother tongues of all its people, preserving
+            cultural heritage for future generations.</p>
+        </div>
+        <div class="reveal" style="display:flex;flex-direction:column;justify-content:center;">
+          <p style="font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;">
+            Languages of Ghana</p>
+<div class="lang-tags">
+            <span class="ltag" data-greeting="Me da woase (Welcome)&#10;Da yie (Morning)&#10;Da wọ (Afternoon)&#10;Da anɔ (Evening)&#10;Da ni (Goodbye)&#10;Akpe (Thank you)">Twi (Asante)</span>
+            <span class="ltag" data-greeting="M wo ansa (Welcome)&#10;Wɔyɛ (Morning)&#10;Efie (Afternoon)&#10;Anwuma (Evening)&#10;Yɛ bor (Goodbye)&#10;Mako (Thank you)">Fante</span>
+            <span class="ltag" data-greeting="Wo dɔ na (I love you)&#10;E kilɔ (Morning)&#10;E tɔ (Afternoon)&#10;Yu (Evening)&#10;Medɔ (Goodbye)&#10;Akpe (Thank you)">Ewe</span>
+            <span class="ltag" data-greeting="Salamu alaikum (Peace)&#10;Lahi ya Zum (Morning)&#10;Lahaa (Afternoon)&#10;Laa bay (Evening)&#10;Ayi (Goodbye)">Dagbani</span>
+            <span class="ltag" data-greeting="Wo bɛy (Morning)&#10;Lɛgle (Afternoon)&#10;Tɛ (Evening)&#10;Shɔɔshɔ (Goodbye)&#10;Shɛɛ (Thank you)">Ga</span>
+            <span class="ltag" data-greeting="Krekelε (Hello)&#10;Kɔɔklɛ (Morning)&#10;Kɔtɔnklɛ (Afternoon)&#10;Kɛklɛ (Evening)&#10;Bekpo (Goodbye)">Dangme</span>
+            <span class="ltag" data-greeting="Salamu alaikum (Peace)&#10;Ina so (Morning)&#10;Ina yaw (Afternoon)&#10;Ina yamma (Evening)&#10;Suna (Goodbye)">Hausa</span>
+            <span class="ltag" data-greeting="Alɔ lɔ (Morning)&#10;Anlɔ (Afternoon)&#10;Nlɛ (Evening)&#10;Nlɔ (Goodbye)&#10;Amɔle (Thank you)">Nzema</span>
+            <span class="ltag" data-greeting="Bɔ! (Hello)&#10;Tɔrɔ (Morning)&#10;Zugu (Afternoon)&#10;Tɔ (Evening)&#10;Kpi (Goodbye)">Kasem</span>
+            <span class="ltag" data-greeting="Alemiyo (Peace)&#10;Sunima (Morning)&#10;Sɔrta (Afternoon)&#10;Sum (Evening)&#10;Jiri (Goodbye)">Gonja</span>
+            <span class="ltag" data-greeting="Tεɛma (Morning)&#10;Gʒtεn (Afternoon)&#10;Kʊyε (Evening)&#10;Bʒte (Goodbye)&#10;Yela (Thank you)">Buli</span>
+            <span class="ltag" data-greeting="Saa tar (Morning)&#10;Saa n-ga (Afternoon)&#10;Saa po (Evening)&#10;Zong (Goodbye)&#10;Kaa (Thank you)">Frafra</span>
+            <span class="ltag" data-greeting="Silɔ (Morning)&#10;Talɔsa (Afternoon)&#10;Sɔsa (Evening)&#10;Pɔ (Goodbye)&#10;Pale (Thank you)">Sisaala</span>
+            <span class="ltag" data-greeting="Alim bɔhari (Peace)&#10;Wakat (Morning)&#10;Alim (Afternoon)&#10;Wasalaam (Goodbye)">Wali</span>
+            <span class="ltag" data-greeting="Naa che (Morning)&#10;Chechee (Afternoon)&#10;Chewo (Evening)&#10;Naa yuu (Goodbye)">Konkomba</span>
+            <span class="ltag" data-greeting="Me da woase (Welcome)&#10;Da yie (Morning)&#10;Da wọ (Afternoon)&#10;Da anɔ (Evening)&#10;Da ni (Goodbye)">Bono</span>
+            <span class="ltag" data-greeting="Me da woase (Welcome)&#10;Da yie (Morning)&#10;Da wọ (Afternoon)&#10;Da anɔ (Evening)&#10;Da ni (Goodbye)">Akyem</span>
+            <span class="ltag" data-greeting="Da yi (Morning)&#10;Oda yi (Afternoon)&#10;Ahina (Evening)&#10;Bi (Goodbye)&#10;Medase (Thank you)">Kwahu</span>
+            <span class="ltag" data-greeting="Akpe (Thank you)&#10;Ekpe (Morning)&#10;Fiare (Afternoon)&#10;Fia (Evening)">Kotokoli</span>
+            <span class="ltag" data-greeting="Hello (Hello)&#10;Good morning (Morning)&#10;Good afternoon (Afternoon)&#10;Good evening (Evening)&#10;Goodbye (Bye)">English (Official)</span>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- KENTE / DESCRIPTION -->
+  <section style="background:var(--black);">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="lbl">Artistic Heritage</span>
+        <h2 class="ttl">Kente: A Language in <span style="color:var(--gold)">Cloth</span></h2>
+        <p class="sub" style="max-width:620px;">Kente is far more than fabric — it is a visual language worn to communicate status, wisdom, and history.</p>
+      </div>
+      <div class="eth-grid" style="grid-template-columns:1fr 1fr;gap:24px;margin-top:48px;">
+        <div class="reveal" style="display:flex;align-items:center;">
+          <p style="font-size:.9rem;line-height:1.7;color:rgba(250,246,238,.63);">Woven by the Akan and Ewe peoples, each Kente design carries a name and meaning — from geometric abstract patterns representing the universe to symbolic representations of proverbs, historical events, and spiritual concepts. The Adinkra symbol system works alongside Kente, stamping cloth with iconic symbols that encode entire philosophies of life — making Ghana's textile tradition one of the world's most sophisticated systems of visual communication.</p>
+        </div>
+        <div class="reveal d1">
+          <img class="lang-img" src="/images/OIP (54).webp" alt="Kente cloth" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;filter:brightness(.78);">
+          <div style="margin-top:16px;padding:20px;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:2px;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FCD116" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <span style="font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);">Did You Know?</span>
+            </div>
+            <p style="font-size:.84rem;line-height:1.6;color:rgba(250,246,238,.62);">Kente was originally worn only by kings and chiefs — the word "Kente" comes from the Japanese-sounding <em>"kenten"</em> meaning "the cloth of the chiefs."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FESTIVALS -->
+  <section style="background:var(--black);">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="lbl">Celebration &amp; Tradition</span>
+        <h2 class="ttl">Festivals That <span style="color:var(--gold)">Unite Us</span></h2>
+        <p class="sub" style="max-width:620px;">Ghana's festivals are moments of national breathing — when the entire
+          country pauses to remember, rejoice, and renew its bonds across ethnic and regional lines.</p>
+      </div>
+      <div class="fest-grid">
+        <div class="fest-card reveal d1">
+          <img class="fest-img"
+            src="/images/OIP.webp"
+            alt="Homowo Festival"
+            onerror="this.style.background='linear-gradient(135deg,#CE1126,#8B0E1A)';this.style.display='block'">
+          <div class="fest-body">
+            <div class="fest-tag">Ga People · Greater Accra</div>
+            <h3>Homowo — "Hooting at Hunger"</h3>
+            <p>The harvest festival of the Ga people, whose name literally translates as "hooting at hunger." Families
+              gather from across the world to share kpokpoi (palm nut soup with mashed corn), pour libations to
+              ancestors, and reaffirm their communal bonds through music, dance, and shared memory.</p>
+            <div class="fest-period"><svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg> August – September</div>
+          </div>
+        </div>
+        <div class="fest-card reveal d2">
+          <img class="fest-img"
+            src="/images/OIP (1).webp"
+            alt="Damba Festival"
+            onerror="this.style.background='linear-gradient(135deg,#006B3F,#004028)';this.style.display='block'">
+          <div class="fest-body">
+            <div class="fest-tag">Dagomba People · Northern Region</div>
+            <h3>Damba — Festival of Drumming &amp; Dance</h3>
+            <p>A magnificent Islamic-rooted celebration marked by thunderous drumming, spectacular dancing, and
+              breathtaking horse parades by the Dagomba chieftaincy. The festival celebrates the birth of the Prophet
+              Muhammad and the installation of new chiefs, blending Islamic piety with ancient courtly tradition.</p>
+            <div class="fest-period"><svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg> Islamic Calendar — Maulid period</div>
+          </div>
+        </div>
+        <div class="fest-card reveal d3">
+          <img class="fest-img"
+            src="/images/odwira.jpg"
+            alt="Odwira Festival"
+            onerror="this.style.background='linear-gradient(135deg,#FCD116,#B89A00)';this.style.display='block'">
+          <div class="fest-body">
+            <div class="fest-tag">Ashanti People · Kumasi</div>
+            <h3>Odwira — Festival of Purification</h3>
+            <p>The Ashanti purification and harvest festival that cleanses the community spiritually and reaffirms
+              loyalty to the Asantehene and the Golden Stool. Odwira is a time of renewal, when old grudges are set
+              aside, the living and dead are reconnected, and the community declares itself ready for the year ahead.
+            </p>
+            <div class="fest-period"><svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg> September – October</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTTO -->
+  <div class="motto-sec">
+    <div class="wrap motto-inner">
+      <h2>Freedom and Justice</h2>
+      <p>Ghana's national motto is not a slogan — it is a covenant. A promise made to every Ghanaian citizen that their
+        dignity will be protected, their voice will be heard, and their future will be free. These three words represent
+        the highest aspiration of the Ghanaian state and the daily responsibility of every Ghanaian person.</p>
+    </div>
+  </div>
+
+  <!-- PAN-AFRICANISM -->
+  <section style="background:var(--black);">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="lbl">Beyond Our Borders</span>
+        <h2 class="ttl">Ghana: The <span style="color:var(--gold)">Star of Africa</span></h2>
+        <p class="sub">The Black Star on our flag represents not only Ghanaians — it symbolises the emancipation of the
+          entire African people. Ghana was born with a continental purpose and has never abandoned it.</p>
+      </div>
+      <div class="pan-grid">
+        <div class="reveal">
+          <p style="font-size:.9rem;line-height:1.7;color:rgba(250,246,238,.63);margin-bottom:14px;">Kwame Nkrumah's
+            vision of Pan-Africanism positioned Ghana as the vanguard of African unity — a dream encoded in our national
+            anthem, which explicitly calls for Ghana to advance "one with Africa."</p>
+          <p style="font-size:.9rem;line-height:1.7;color:rgba(250,246,238,.63);margin-bottom:24px;">Ghana's
+            constitution uniquely allows the surrender of sovereignty to an African union — enshrining Pan-Africanism in
+            the highest law of the land. No other nation on earth has gone so far in law to express its commitment to
+            continental solidarity.</p>
+          <div class="pan-list">
+            <div class="pan-item">
+              <div class="pan-ico"><svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path
+                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg></div>
+              <div class="pan-item-text">In 1958, Ghana hosted the first Conference of Independent African States in
+                Accra — the first major Pan-African meeting on African soil, bringing eight nations to the table.</div>
+            </div>
+            <div class="pan-item">
+              <div class="pan-ico"><svg viewBox="0 0 24 24">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg></div>
+              <div class="pan-item-text">Nkrumah championed the formation of the Organisation of African Unity (OAU) in
+                1963 — the predecessor to today's African Union — galvanising independent African states around a shared
+                continental identity.</div>
+            </div>
+            <div class="pan-item">
+              <div class="pan-ico"><svg viewBox="0 0 24 24">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg></div>
+              <div class="pan-item-text">Ghana provided sanctuary and support for liberation movements from across
+                colonised Africa — hosting freedom fighters from South Africa, Zimbabwe, Namibia, Mozambique, and Angola
+                during their darkest years.</div>
+            </div>
+            <div class="pan-item">
+              <div class="pan-ico"><svg viewBox="0 0 24 24">
+                  <polygon
+                    points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+                </svg></div>
+              <div class="pan-item-text">The Black Star symbol — taken from Marcus Garvey's Pan-African movement — was
+                deliberately placed at the centre of Ghana's flag, making the continental commitment visible to the
+                entire world from day one.</div>
+            </div>
+          </div>
+        </div>
+        <div class="pan-visual reveal d2">
+          <img class="pan-img"
+            src="/images/OIP (6).webp"
+            alt="Kwame Nkrumah - Pan-African leader"
+            onerror="this.style.background='linear-gradient(135deg,#006B3F,#004028)'">
+          <div class="pan-cap">
+            <h4>Kwame Nkrumah &amp; the Pan-African Dream</h4>
+            <p>Nkrumah once declared: "I am not African because I was born in Africa, but because Africa was born in
+              me." This philosophy of radical continental belonging is the foundation of Ghana's Pan-African identity —
+              and it endures in every Ghanaian who takes pride in their continental heritage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-nav-bar">
+    <div class="wrap">
+      <div class="pnb-inner">
+        <a href="history.html" class="back"><svg viewBox="0 0 24 24">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12,19 5,12 12,5" />
+          </svg> Our History</a>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="symbols.html" class="btn-gold"><svg viewBox="0 0 24 24" stroke="#000">
+              <polygon
+                points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+            </svg>National Symbols</a>
+          <a href="heroes.html" class="btn-ghost"><svg viewBox="0 0 24 24" stroke="currentColor">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>National Heroes</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap">
+      <div class="ft-bottom">
+        <p>© 2024 Ghana Rising — Unity &amp; National Pride.</p>
+        <div class="flag-mini"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible') }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+  </script>
+</body>
+
+</html>

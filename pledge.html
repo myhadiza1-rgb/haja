@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pledge & Anthem — Ghana Rising</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{--red:#CE1126;--gold:#FCD116;--green:#006B3F;--black:#080808;--cream:#FAF6EE;--dark:#111;--card:#141414;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--cream);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:18px 48px;background:rgba(8,8,8,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(252,209,22,.1);}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.12em;color:var(--cream);}
+.logo-text em{color:var(--gold);font-style:normal;}
+.nav-links{display:flex;gap:2px;list-style:none;}
+.nav-links a{font-size:.78rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:rgba(250,246,238,.6);text-decoration:none;padding:8px 13px;position:relative;transition:color .2s;}
+.nav-links a::after{content:'';position:absolute;bottom:3px;left:13px;right:13px;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .25s;}
+.nav-links a:hover,.nav-links a.act{color:var(--gold);}
+.nav-links a:hover::after,.nav-links a.act::after{transform:scaleX(1);}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hbg span{display:block;width:24px;height:2px;background:var(--cream);}
+.mob-menu{display:none;position:fixed;inset:0;background:var(--black);z-index:300;flex-direction:column;align-items:center;justify-content:center;gap:28px;}
+.mob-menu.open{display:flex;}.mob-menu a{font-family:'Playfair Display',serif;font-size:2.1rem;color:var(--cream);text-decoration:none;}.mob-menu a:hover{color:var(--gold);}
+.mob-close{position:absolute;top:22px;right:30px;background:none;border:none;cursor:pointer;color:var(--cream);}
+.ribbon{display:flex;height:5px;}.ribbon span{flex:1;}
+.ribbon span:nth-child(1){background:var(--red);}.ribbon span:nth-child(2){background:var(--gold);}.ribbon span:nth-child(3){background:var(--green);}
+.wrap{max-width:1200px;margin:0 auto;padding:0 48px;}
+section{padding:96px 0;}
+.lbl{display:inline-flex;align-items:center;gap:10px;font-size:.68rem;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.lbl::before{content:'';width:28px;height:2px;background:var(--gold);}
+.ttl{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:900;line-height:1.05;margin-bottom:18px;}
+.sub{font-size:.94rem;line-height:1.72;color:rgba(250,246,238,.6);max-width:600px;}
+.btn-gold{background:var(--gold);color:var(--black);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:14px 30px;border-radius:2px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;}
+.btn-gold:hover{background:#e6bc00;}
+.btn-gold svg{width:14px;height:14px;fill:none;stroke-width:2.5;stroke:var(--black);}
+.btn-ghost{border:1px solid rgba(250,246,238,.25);color:var(--cream);font-weight:500;font-size:.8rem;padding:14px 30px;border-radius:2px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+.btn-ghost svg{width:14px;height:14px;fill:none;stroke-width:2;stroke:currentColor;}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
+
+/* ANTHEM PLAYER */
+.anthem-player{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;margin-top:56px;align-items:start;}
+.anthem-cover{background:var(--card);border:1px solid rgba(252,209,22,.15);border-radius:4px;padding:24px;text-align:center;}
+.anthem-cover-img{width:100%;aspect-ratio:1;border-radius:3px;object-fit:cover;filter:brightness(.9);margin-bottom:20px;}
+.cover-upload{ display:block; margin-top:16px; }
+.cover-upload label{ display:inline-flex; align-items:center; gap:8px; padding:12px 20px; background:rgba(252,209,22,.1); border:1px solid rgba(252,209,22,.25); border-radius:3px; font-size:.75rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); cursor:pointer; transition:all .2s; }
+.cover-upload label:hover{ background:rgba(252,209,22,.2); }
+.cover-upload input{ display:none; }
+.anthem-audio{background:var(--card);border:1px solid rgba(0,107,63,.2);border-radius:4px;overflow:hidden;}
+.audio-controls{padding:24px 28px;background:rgba(0,107,63,.1);border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:16px;}
+.play-btn{width:52px;height:52px;background:var(--gold);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;}
+.play-btn:hover{background:#e6bc00;}
+.play-btn svg{width:22px;height:22px;fill:var(--black);}
+.audio-info{flex:1;}
+.audio-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold);}
+.audio-artist{font-size:.78rem;color:rgba(250,246,238,.5);margin-top:2px;}
+.progress-bar{flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;cursor:pointer;position:relative;}
+.progress-fill{height:100%;background:var(--gold);width:0%;border-radius:3px;transition:width .1s;}
+.time-display{font-size:.72rem;color:rgba(250,246,238,.5);min-width:80px;text-align:right;}
+.lyrics-display{padding:28px;max-height:420px;overflow-y:auto;}
+.lyric-line{padding:8px 12px;margin:4px 0;border-radius:3px;font-size:.92rem;line-height:1.6;color:rgba(250,246,238,.45);transition:all .3s;cursor:default;}
+.lyric-line.active{background:rgba(0,107,63,.15);color:var(--gold);font-weight:500;}
+.lyric-line.active .key{color:var(--gold);}
+.lyric-line .key{color:var(--gold);font-weight:700;}
+#pledgeLyricsDisplay .lyric-line.active{background:rgba(206,17,38,.15);}
+.lyrics-display.hidden{display:none;}
+.lyrics-display{display:block;}
+.lyrics-display.hidden{display:none;}
+
+/* PLEDGE PLAYER */
+.pledge-player{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;margin-top:48px;align-items:start;}
+.pledge-author{background:var(--card);border:1px solid rgba(252,209,22,.15);border-radius:4px;padding:40px 30px;text-align:center;}
+.pledge-author-img{width:100%;max-height:420px;aspect-ratio:1;border-radius:4px;object-fit:cover;filter:brightness(.9);margin-bottom:24px;}
+.pledge-author-name{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:var(--gold);margin-bottom:8px;}
+.pledge-author-title{font-size:.85rem;color:rgba(250,246,238,.55);letter-spacing:.1em;text-transform:uppercase;}
+.pledge-audio{background:var(--card);border:1px solid rgba(206,17,38,.2);border-radius:4px;overflow:hidden;}
+
+@media(max-width:960px){
+.anthem-player,.pledge-player{grid-template-columns:1fr;}
+}
+
+/* PAGE HERO */
+.page-hero{padding:156px 0 80px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.07);}
+.ph-bg{position:absolute;inset:0;
+  background:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Ghana_Independence_Arch.jpg/1280px-Ghana_Independence_Arch.jpg') center/cover no-repeat;
+  filter:brightness(.18) saturate(1.1);}
+.ph-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(252,209,22,.12),transparent 60%),linear-gradient(180deg,transparent 40%,var(--black) 100%);}
+.ph-top{position:absolute;top:0;left:0;right:0;height:5px;display:flex;}
+.ph-top span{flex:1;}
+.ph-top span:nth-child(1){background:var(--red);}.ph-top span:nth-child(2){background:var(--gold);}.ph-top span:nth-child(3){background:var(--green);}
+.ph-content{position:relative;z-index:2;}
+
+/* PLEDGE SECTION */
+.pledge-outer{max-width:900px;margin:0 auto;margin-top:60px;}
+.pledge-card{background:var(--card);border:1px solid rgba(252,209,22,.15);border-radius:4px;overflow:hidden;}
+.pledge-header{background:linear-gradient(135deg,rgba(206,17,38,.18),rgba(0,107,63,.12));padding:28px 40px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:16px;}
+.pledge-header-icon{width:44px;height:44px;background:rgba(252,209,22,.1);border:1px solid rgba(252,209,22,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pledge-header-icon svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:2;}
+.pledge-header-text h3{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--gold);}
+.pledge-header-text p{font-size:.76rem;color:rgba(250,246,238,.45);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;}
+.pledge-body{padding:48px 60px;text-align:center;}
+.pledge-text{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,2.5vw,1.45rem);line-height:1.85;color:var(--cream);}
+.pledge-text .hl{color:var(--gold);font-weight:700;}
+.pledge-line{display:block;}
+.pledge-footer{padding:20px 40px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.pledge-footer-note{display:flex;align-items:center;gap:8px;font-size:.76rem;color:rgba(250,246,238,.35);}
+.pledge-footer-note svg{width:13px;height:13px;stroke:rgba(250,246,238,.35);fill:none;stroke-width:2;}
+.flag-mini{display:flex;height:4px;width:54px;}
+.flag-mini span{flex:1;}
+.flag-mini span:nth-child(1){background:var(--red);}.flag-mini span:nth-child(2){background:var(--gold);}.flag-mini span:nth-child(3){background:var(--green);}
+
+/* PLEDGE MEANINGS */
+.pledge-meanings{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;}
+.pm-card{padding:22px;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:2px;}
+.pm-card h4{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.88rem;color:var(--gold);margin-bottom:10px;}
+.pm-card h4 svg{width:16px;height:16px;stroke:var(--gold);fill:none;stroke-width:2;}
+.pm-card p{font-size:.83rem;line-height:1.6;color:rgba(250,246,238,.6);}
+
+/* ANTHEM SECTION */
+.anthem-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:56px;align-items:start;}
+.anthem-scroll{background:var(--card);border:1px solid rgba(0,107,63,.2);border-radius:4px;overflow:hidden;}
+.anthem-scroll-hdr{padding:24px 32px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(0,107,63,.1);display:flex;align-items:center;gap:14px;}
+.anthem-scroll-hdr-ico{width:38px;height:38px;background:rgba(0,107,63,.2);border:1px solid rgba(0,107,63,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.anthem-scroll-hdr-ico svg{width:18px;height:18px;stroke:var(--green);fill:none;stroke-width:2;}
+.anthem-scroll-hdr h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--green);}
+.anthem-body{padding:36px;}
+.anthem-verse{margin-bottom:30px;}
+.anthem-verse:last-child{margin-bottom:0;}
+.verse-label{font-size:.63rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.verse-label::before{content:'';width:20px;height:1px;background:var(--gold);}
+.anthem-verse p{font-family:'Playfair Display',serif;font-size:.95rem;line-height:1.92;color:var(--cream);font-style:italic;}
+.anthem-verse p .key{color:var(--gold);font-style:normal;font-weight:700;}
+.anthem-info h3{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;margin-bottom:16px;}
+.anthem-info h3 span{color:var(--gold);}
+.anthem-info > p{font-size:.9rem;line-height:1.7;color:rgba(250,246,238,.63);margin-bottom:14px;}
+.anthem-facts{display:flex;flex-direction:column;gap:0;margin-top:28px;}
+.afact{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.07);align-items:flex-start;}
+.afact:last-child{border-bottom:none;}
+.afact-ico{width:38px;height:38px;border-radius:50%;background:rgba(252,209,22,.08);border:1px solid rgba(252,209,22,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.afact-ico svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:2;}
+.afact-body h4{font-weight:600;font-size:.87rem;margin-bottom:3px;}
+.afact-body p{font-size:.8rem;line-height:1.5;color:rgba(250,246,238,.56);}
+
+/* INDEPENDENCE DAY */
+.inday{background:var(--black);padding:100px 0;position:relative;overflow:hidden;}
+.inday::before{content:'6 MARCH';font-family:'Bebas Neue',sans-serif;font-size:18vw;color:rgba(0,0,0,.12);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;}
+.inday-content{position:relative;z-index:1;}
+.inday-content .lbl{color:var(--gold);justify-content:center;}
+.inday-content h2{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,7vw,5rem);font-weight:900;color:#fff;text-align:center;margin-bottom:18px;}
+.inday-content > p{font-size:.96rem;line-height:1.72;color:rgba(255,255,255,.8);max-width:700px;margin:0 auto 52px;text-align:center;}
+.inday-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.inday-card{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.1);border-radius:2px;padding:28px;text-align:center;}
+.inday-card-ico{width:56px;height:56px;border-radius:50%;background:rgba(252,209,22,.15);border:1px solid rgba(252,209,22,.25);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+.inday-card-ico svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:2;}
+.inday-card h4{font-weight:700;font-size:.92rem;margin-bottom:10px;color:#fff;}
+.inday-card p{font-size:.82rem;line-height:1.55;color:rgba(255,255,255,.7);}
+
+/* COMMITMENTS */
+.commit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;}
+.ccommit{padding:32px;border-radius:2px;text-align:center;position:relative;overflow:hidden;}
+.ccommit::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.ccommit:nth-child(1){background:rgba(206,17,38,.07);border:1px solid rgba(206,17,38,.14);}
+.ccommit:nth-child(1)::before{background:var(--red);}
+.ccommit:nth-child(2){background:rgba(252,209,22,.04);border:1px solid rgba(252,209,22,.1);}
+.ccommit:nth-child(2)::before{background:var(--gold);}
+.ccommit:nth-child(3){background:rgba(0,107,63,.07);border:1px solid rgba(0,107,63,.14);}
+.ccommit:nth-child(3)::before{background:var(--green);}
+.ccommit-ico{width:56px;height:56px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;}
+.ccommit-ico svg{width:26px;height:26px;fill:none;stroke-width:2;}
+.ccommit h3{font-family:'Playfair Display',serif;font-size:1.18rem;font-weight:700;margin-bottom:12px;}
+.ccommit p{font-size:.85rem;line-height:1.62;color:rgba(250,246,238,.62);}
+
+/* FINAL */
+.final{background:linear-gradient(135deg,#080808,#1a0e00 50%,#080808);padding:120px 0;text-align:center;position:relative;overflow:hidden;}
+.final::before{content:'GH';font-family:'Bebas Neue',sans-serif;font-size:32vw;color:rgba(252,209,22,.022);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;line-height:1;}
+.final-flag{display:flex;width:160px;height:107px;margin:0 auto 44px;border-radius:3px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);}
+.final-flag span{flex:1;display:flex;align-items:center;justify-content:center;}
+.final-flag span:nth-child(1){background:var(--red);}
+.final-flag span:nth-child(2){background:var(--gold);}
+.final-flag span:nth-child(3){background:var(--green);}
+.final h2{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,4.4rem);font-weight:900;margin-bottom:18px;position:relative;z-index:1;}
+.final h2 span{color:var(--gold);}
+.final > .wrap > p{font-size:.96rem;line-height:1.72;color:rgba(250,246,238,.62);max-width:600px;margin:0 auto 40px;position:relative;z-index:1;}
+.final-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+
+/* FOOTER */
+.page-nav-bar{padding:56px 0;border-top:1px solid rgba(255,255,255,.07);}
+.pnb-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.pnb-inner a.back{display:flex;align-items:center;gap:8px;text-decoration:none;color:rgba(250,246,238,.5);font-size:.85rem;transition:color .2s;}
+.pnb-inner a.back:hover{color:var(--gold);}
+.pnb-inner a.back svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
+footer{background:#040404;border-top:1px solid rgba(255,255,255,.07);padding:52px 0 28px;}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.ft-brand-txt{font-size:.85rem;line-height:1.65;color:rgba(250,246,238,.42);max-width:260px;margin-top:14px;}
+.ft-col h4{font-size:.67rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.ft-col ul li a{font-size:.85rem;color:rgba(250,246,238,.48);text-decoration:none;transition:color .2s;}
+.ft-col ul li a:hover{color:var(--gold);}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.ft-bottom p{font-size:.77rem;color:rgba(250,246,238,.28);}
+@media(max-width:960px){
+  nav{padding:16px 20px;}.nav-links{display:none;}.hbg{display:flex;}
+  .pledge-meanings,.anthem-layout,.commit-grid,.inday-grid,.ft-grid{grid-template-columns:1fr;}
+  .pledge-body{padding:32px 20px;}
+  .wrap{padding:0 20px;}section{padding:64px 0;}
+}
+</style>
+</head>
+<body>
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="document.getElementById('mobMenu').classList.remove('open')">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="index.html">Home</a><a href="history.html">Our History</a><a href="unity.html">Unity</a>
+  <a href="symbols.html">Symbols</a><a href="heroes.html">National Heroes</a><a href="pledge.html">Pledge &amp; Anthem</a>
+</div>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="#FCD116"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+    <span class="logo-text">Ghana <em>Rising</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="history.html">Our History</a></li>
+    <li><a href="unity.html">Unity</a></li><li><a href="symbols.html">Symbols</a></li>
+    <li><a href="heroes.html">National Heroes</a></li><li><a href="pledge.html" class="act">Pledge &amp; Anthem</a></li>
+  </ul>
+  <button class="hbg" onclick="document.getElementById('mobMenu').classList.add('open')"><span></span><span></span><span></span></button>
+</nav>
+<div class="ribbon"><span></span><span></span><span></span></div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="ph-bg"></div>
+  <div class="ph-top"><span></span><span></span><span></span></div>
+  <div class="wrap ph-content">
+    <div style="display:inline-flex;align-items:center;gap:10px;font-size:.68rem;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;"><span style="width:28px;height:2px;background:var(--gold);display:inline-block;"></span>Chapter Five</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,6.5rem);font-weight:900;line-height:.92;letter-spacing:-.025em;">Our Pledge.<br><span style="color:var(--gold)">Our Anthem.</span></h1>
+    <p style="font-size:1.08rem;line-height:1.78;color:rgba(250,246,238,.65);max-width:640px;margin-top:20px;">Words spoken at dawn in every school, notes played at every national occasion. The Pledge and Anthem are not merely recitations — they are daily acts of patriotism, solemn covenants renewed by millions of Ghanaians every morning.</p>
+  </div>
+</div>
+
+<!-- PLEDGE -->
+<section style="background:var(--black);">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="lbl">A Covenant with the Nation</span>
+      <h2 class="ttl">The <span style="color:var(--gold)">National Pledge</span></h2>
+      <p class="sub">Every morning in schools across Ghana's 16 regions, millions of children rise and recite these words. Upload audio and recite along as the pledge appears.</p>
+      <div style="margin-top:16px;">
+        <label for="pledgeFileInput" style="display:inline-flex;align-items:center;gap:10px;padding:14px 24px;background:rgba(206,17,38,.15);border:1px solid rgba(206,17,38,.3);border-radius:4px;font-size:.8rem;font-weight:700;text-transform:uppercase;cursor:pointer;color:rgba(250,246,238,.9);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          Upload Pledge Audio
+        </label>
+        <input type="file" id="pledgeFileInput" accept="audio/*" style="display:none;" onchange="handlePledgeAudio(this)">
+        <p style="font-size:.72rem;color:rgba(250,246,238,.4);margin:12px 0 6px;">OR enter audio URL:</p>
+        <input type="text" id="pledgeUrlInput" placeholder="https://example.com/pledge.mp3" style="width:100%;padding:12px;border-radius:4px;border:1px solid rgba(206,17,38,.3);background:rgba(8,8,8,.8);color:var(--cream);font-size:.85rem;" onchange="loadPledgeUrl(this.value)">
+      </div>
+    </div>
+    <div class="pledge-player">
+      <div class="pledge-author reveal">
+        <img class="pledge-author-img" src="/images/pledge.webp" alt="Pete Israel" onerror="this.style.background='linear-gradient(135deg,#CE1126,#006B3F)';this.style.display='block';this.style.height='300px';">
+        <h3 class="pledge-author-name">Peter Israel</h3>
+        <p class="pledge-author-title">Authored the National Pledge</p>
+      </div>
+      <div class="pledge-audio reveal d1">
+        <div class="audio-controls" style="background:rgba(206,17,38,.1);">
+          <button class="play-btn" id="pledgePlayBtn" onclick="togglePledgePlay()">
+            <svg viewBox="0 0 24 24" id="pledgePlayIcon"><polygon points="5,3 19,12 5,21"/></svg>
+          </button>
+          <div class="audio-info">
+            <div class="audio-title">The National Pledge of Ghana</div>
+            <div class="audio-artist">Written by Theodosia Okoh</div>
+          </div>
+          <div class="time-display" id="pledgeTimeDisplay">0:00 / 0:00</div>
+        </div>
+        <div class="progress-bar" onclick="seekPledgeAudio(event)">
+          <div class="progress-fill" id="pledgeProgressFill"></div>
+        </div>
+        <div class="lyrics-display hidden" id="pledgeLyricsDisplay" style="background:rgba(206,17,38,.05);">
+          <div class="lyric-line" data-time="0">I promise on my honour</div>
+          <div class="lyric-line" data-time="4">to be faithful and loyal</div>
+          <div class="lyric-line" data-time="8">to <span class="key">Ghana my Motherland.</span></div>
+          <div class="lyric-line" data-time="14">I will do my best</div>
+          <div class="lyric-line" data-time="18">to promote the <span class="key">Good name</span></div>
+          <div class="lyric-line" data-time="23">and <span class="key">Honour of Ghana.</span></div>
+          <div class="lyric-line" data-time="28">So help me <span class="key">God.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+      <div class="pledge-meanings">
+        <div class="pm-card reveal d1">
+          <h4><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>"I promise on my honour"</h4>
+          <p>The pledge opens with the most personal of commitments — not a bureaucratic obligation, but a solemn oath of honour. This frames patriotism not as compliance but as integrity: a moral choice made freely and renewed daily.</p>
+        </div>
+        <div class="pm-card reveal d2">
+          <h4><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>"Ghana my Motherland"</h4>
+          <p>The word "Motherland" is a deliberate choice. It frames Ghana not as a political entity to be obeyed, but as a beloved home to be cherished — commanding the deepest emotional loyalty a person can feel, like love for a parent.</p>
+        </div>
+        <div class="pm-card reveal d1">
+          <h4><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>"Promote the Good name and Honour"</h4>
+          <p>Every Ghanaian is declared to be an ambassador. The pledge makes clear that national reputation is a shared responsibility — every action taken by every citizen reflects on the collective honour of the nation at home and abroad.</p>
+        </div>
+        <div class="pm-card reveal d2">
+          <h4><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>"So help me God"</h4>
+          <p>The pledge's closing invocation places the commitment before a divine witness and calls on accountability beyond the merely political. It acknowledges the spiritual dimension of nationhood and the sacred weight of the promise being made.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANTHEM PLAYER -->
+<section style="background:var(--black);border-top:1px solid rgba(255,255,255,.07);">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="lbl">The Song of the Nation</span>
+      <h2 class="ttl">The <span style="color:var(--green)">National Anthem</span></h2>
+      <p class="sub">Upload anthem audio and sing along as the lyrics appear.</p>
+      <div style="margin-top:16px;">
+        <label for="anthemFileInput" style="display:inline-flex;align-items:center;gap:10px;padding:14px 24px;background:rgba(0,107,63,.15);border:1px solid rgba(0,107,63,.3);border-radius:4px;font-size:.8rem;font-weight:700;text-transform:uppercase;cursor:pointer;color:rgba(250,246,238,.9);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          Upload Anthem Audio
+        </label>
+        <input type="file" id="anthemFileInput" accept="audio/*" style="display:none;" onchange="handleAnthemAudio(this)">
+        <p style="font-size:.72rem;color:rgba(250,246,238,.4);margin:12px 0 6px;">OR enter audio URL:</p>
+        <input type="text" id="anthemUrlInput" placeholder="/audio/anthem.mp3" style="width:100%;padding:12px;border-radius:4px;border:1px solid rgba(0,107,63,.3);background:rgba(8,8,8,.8);color:var(--cream);font-size:.85rem;" onchange="loadAnthemUrl(this.value)">
+      </div>
+    </div>
+    <div class="anthem-player">
+      <div class="anthem-cover reveal" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 30px;text-align:center;">
+        <img class="anthem-cover-img" src="/images/PHILIP-GBEHO.jpg" alt="Philip Gbeho" id="coverImg" style="width:100%;max-height:420px;aspect-ratio:1;border-radius:4px;object-fit:cover;filter:brightness(.9);margin-bottom:24px;" onerror="this.style.display='none'">
+        <h3 style="font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:var(--gold);margin-bottom:8px;">Philip Gbeho</h3>
+        <p style="font-size:.85rem;color:rgba(250,246,238,.55);letter-spacing:.1em;text-transform:uppercase;">Composer of the National Anthem</p>
+      </div>
+      <div class="anthem-audio reveal d1">
+        <div class="audio-controls">
+          <button class="play-btn" id="playBtn" onclick="togglePlay()">
+            <svg viewBox="0 0 24 24" id="playIcon"><polygon points="5,3 19,12 5,21"/></svg>
+          </button>
+          <div class="audio-info">
+            <div class="audio-title">God Bless Our Homeland Ghana</div>
+            <div class="audio-artist">National Anthem · Ghana</div>
+          </div>
+          <div class="time-display" id="timeDisplay">0:00 / 0:00</div>
+        </div>
+        <div class="progress-bar" onclick="seekAudio(event)">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="lyrics-display hidden" id="lyricsDisplay">
+          <div class="lyric-line" data-time="0">God bless our homeland Ghana</div>
+          <div class="lyric-line" data-time="5">And make our nation great and strong,</div>
+          <div class="lyric-line" data-time="10">Bold to defend forever</div>
+          <div class="lyric-line" data-time="14">The cause of <span class="key">Freedom and of Right</span>;</div>
+          <div class="lyric-line" data-time="20">Fill our hearts with true humility,</div>
+          <div class="lyric-line" data-time="25">Make us cherish fearless honesty,</div>
+          <div class="lyric-line" data-time="30">And help us to resist oppressors' rule</div>
+          <div class="lyric-line" data-time="35">With all our will and might for evermore.</div>
+          <div class="lyric-line" data-time="42">- - - - - - - - - - - - - - - -</div>
+          <div class="lyric-line" data-time="50">Hail to thy name, O Ghana,</div>
+          <div class="lyric-line" data-time="55">To thee we make our solemn vow:</div>
+          <div class="lyric-line" data-time="60">Steadfast to build together</div>
+          <div class="lyric-line" data-time="64">A <span class="key">nation strong in Unity</span>;</div>
+          <div class="lyric-line" data-time="70">With our gifts of mind and strength of arm,</div>
+          <div class="lyric-line" data-time="75">Whether night or day, in the midst of storm,</div>
+          <div class="lyric-line" data-time="80">In every need, whate'er the call may be,</div>
+          <div class="lyric-line" data-time="85">To serve thee, Ghana, now and evermore.</div>
+          <div class="lyric-line" data-time="92">- - - - - - - - - - - - - - - -</div>
+          <div class="lyric-line" data-time="100">Raise high the flag of Ghana</div>
+          <div class="lyric-line" data-time="105">And one with Africa advance;</div>
+          <div class="lyric-line" data-time="110"><span class="key">Black star of hope and honour</span></div>
+          <div class="lyric-line" data-time="114">To all who thirst for liberty;</div>
+          <div class="lyric-line" data-time="120">Where the banner of Ghana freely flies,</div>
+          <div class="lyric-line" data-time="125">May the way to freedom truly lie;</div>
+          <div class="lyric-line" data-time="130">Arise, arise, O sons of Ghanaland,</div>
+          <div class="lyric-line" data-time="135">And under God march on for evermore!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pledge-meanings" style="margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div class="pm-card reveal d1">
+      <h4><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Composed by Philip Gbeho</h4>
+      <p>Ghana's greatest classical composer — the first African to have his work performed by major European orchestras.</p>
+    </div>
+    <div class="pm-card reveal d2">
+      <h4><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Lyrics via Competition</h4>
+      <p>Selected through an open national competition — a democratic act ensuring the anthem reflected the collective voice.</p>
+    </div>
+    <div class="pm-card reveal d1">
+      <h4><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>"And one with Africa"</h4>
+      <p>No other anthem so explicitly names Pan-African solidarity as a national mission.</p>
+    </div>
+    <div class="pm-card reveal d2">
+      <h4><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>"Black star of hope"</h4>
+      <p>The third stanza names the Black Star directly — aligning the flag and anthem identity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INDEPENDENCE DAY TRADITIONS -->
+<div class="inday">
+  <div class="wrap">
+    <div class="inday-content reveal">
+      <span class="lbl">Annual Celebration</span>
+      <h2>Independence Day<br>Traditions</h2>
+      <p>Every March 6, Ghana unites in celebration, reflection, and renewal. Independence Day is not merely a public holiday — it is a living, repeated act of patriotism performed by an entire nation simultaneously.</p>
+    </div>
+    <div class="inday-grid">
+      <div class="inday-card reveal d1">
+        <div class="inday-card-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <h4>The State Parade</h4>
+        <p>A grand military and cultural parade at Black Star Square — Independence Square — in Accra marks the official ceremony. The President takes the salute as thousands of troops, students, cultural groups, and floats from all 16 regions march past in a spectacular display of national pride and unity.</p>
+      </div>
+      <div class="inday-card reveal d2">
+        <div class="inday-card-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h4>Wreath Laying Ceremonies</h4>
+        <p>Wreaths are solemnly laid at the Kwame Nkrumah Mausoleum in Accra, at monuments to the Big Six, and at independence memorials nationwide. These ceremonies honour the men and women whose vision and sacrifice made the nation possible, ensuring their memory is never lost.</p>
+      </div>
+      <div class="inday-card reveal d3">
+        <div class="inday-card-ico"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h4>The Midnight Anthem</h4>
+        <p>At the stroke of midnight on March 5–6, the National Anthem is played at ceremonies across the country, re-enacting the precise moment of independence. Families and communities gather to sing, light candles, and raise the flag — a shared ritual of memory, gratitude, and national renewal that connects every generation.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE BANNER -->
+<div style="height:480px;overflow:hidden;position:relative;">
+  <img src="/images/gh.jpg" alt="Independence Square, Accra" style="width:100%;height:100%;object-fit:cover;filter:brightness(.55);" onerror="this.style.background='linear-gradient(135deg,#CE1126,#006B3F)';this.style.display='block'">
+  <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,8,8,.7) 0%,transparent 60%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:32px;">
+    <p style="font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,246,238,.4);">Independence Square (Black Star Square) · Accra, Ghana</p>
+  </div>
+</div>
+
+<!-- COMMITMENTS -->
+<section style="background:var(--black);">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="lbl">What the Words Ask of Us</span>
+      <h2 class="ttl">Words Are a <span style="color:var(--gold)">Call to Action</span></h2>
+      <p class="sub">The Pledge and Anthem are not passive recitations to be forgotten after assembly. They are active commitments — promises that demand something real of every Ghanaian every single day.</p>
+    </div>
+    <div class="commit-grid">
+      <div class="ccommit reveal d1">
+        <div class="ccommit-ico" style="background:rgba(206,17,38,.15);border:1px solid rgba(206,17,38,.25);">
+          <svg viewBox="0 0 24 24" stroke="#CE1126"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Love Your Nation Actively</h3>
+        <p>Patriotism begins with love — not blind nationalism, but the deep, critical care for a people and a place that motivates you to work for its improvement. Love Ghana in the ordinary moments: keep your street clean, pay your taxes, mentor a young person, tell Ghana's story with pride.</p>
+      </div>
+      <div class="ccommit reveal d2">
+        <div class="ccommit-ico" style="background:rgba(252,209,22,.1);border:1px solid rgba(252,209,22,.2);">
+          <svg viewBox="0 0 24 24" stroke="#FCD116"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Build, Don't Break</h3>
+        <p>The anthem calls every Ghanaian to build "with our gifts of mind and strength of arm." Nation-building is not the government's job alone — it is accomplished through every honest transaction, every excellent piece of work, every act of civic responsibility performed by an individual who takes pride in their homeland.</p>
+      </div>
+      <div class="ccommit reveal d3">
+        <div class="ccommit-ico" style="background:rgba(0,107,63,.15);border:1px solid rgba(0,107,63,.25);">
+          <svg viewBox="0 0 24 24" stroke="#006B3F"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Resist Oppression Courageously</h3>
+        <p>The anthem is unambiguous: "help us to resist oppressors' rule with all our will and might for evermore." True patriotism includes the civic courage to speak against injustice, corruption, and any force — internal or external — that would diminish Ghana's dignity, sovereignty, or the rights of its people.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap reveal">
+    <div class="final-flag">
+      <span></span>
+      <span>
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="black"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+      </span>
+      <span></span>
+    </div>
+    <h2>Ghana: <span>One People,<br>One Nation, One Destiny.</span></h2>
+    <p>The history is told. The heroes are honoured. The symbols are understood. The pledge is taken. The anthem is sung. Now comes the most important part — living it, each day, in every decision, in every act of service, in every refusal to accept less than Ghana deserves. That is what it truly means to be Ghanaian.</p>
+    <div class="final-btns">
+      <a href="index.html" class="btn-gold">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        Return to Home
+      </a>
+      <a href="history.html" class="btn-ghost">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        Read Our History
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div>
+        <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#FCD116"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          <span class="logo-text" style="font-size:1.15rem;">Ghana <em>Rising</em></span>
+        </a>
+        <p class="ft-brand-txt">A tribute to the unity, pride, and enduring patriotism of the Ghanaian people — past, present, and every future generation of this great nation.</p>
+        <div class="flag-mini" style="margin-top:16px;"><span></span><span></span><span></span></div>
+      </div>
+      <div class="ft-col">
+        <h4>Explore</h4>
+        <ul><li><a href="index.html">Home</a></li><li><a href="history.html">Our History</a></li><li><a href="unity.html">National Unity</a></li><li><a href="symbols.html">Symbols</a></li></ul>
+      </div>
+      <div class="ft-col">
+        <h4>Learn</h4>
+        <ul><li><a href="heroes.html">National Heroes</a></li><li><a href="pledge.html">Pledge &amp; Anthem</a></li><li><a href="unity.html">Ethnic Groups</a></li><li><a href="history.html">Independence</a></li></ul>
+      </div>
+      <div class="ft-col">
+        <h4>Ghana</h4>
+        <ul><li><a href="#">Freedom &amp; Justice</a></li><li><a href="#">Black Star Nation</a></li><li><a href="#">Pan-Africanism</a></li><li><a href="#">One Destiny</a></li></ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <p>© 2024 Ghana Rising — Unity &amp; National Pride. For the People of Ghana. Freedom and Justice.</p>
+      <div class="flag-mini"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</footer>
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+// Anthem Player
+const audio=document.getElementById('anthemAudio');
+const playBtn=document.getElementById('playBtn');
+const playIcon=document.getElementById('playIcon');
+const progressFill=document.getElementById('progressFill');
+const timeDisplay=document.getElementById('timeDisplay');
+const lyricsDisplay=document.getElementById('lyricsDisplay');
+let isPlaying=false;
+
+function updateCover(input){if(input.files&&input.files[0]){const reader=new FileReader();reader.onload=function(e){document.getElementById('coverImg').src=e.target.result;};reader.readAsDataURL(input.files[0]);}}
+
+function togglePlay(){if(!audio.src){alert('Please upload an audio file first!');return;}
+if(isPlaying){audio.pause();playIcon.innerHTML='<polygon points="5,3 19,12 5,21"/>';isPlaying=false;document.getElementById('lyricsDisplay').classList.add('hidden');}else{audio.play();playIcon.innerHTML='<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';isPlaying=true;document.getElementById('lyricsDisplay').classList.remove('hidden');}}
+
+function seekAudio(e){if(!audio.src)return;const rect=e.target.getBoundingClientRect();const percent=(e.clientX-rect.left)/rect.width;audio.currentTime=percent*audio.duration;}
+
+audio.addEventListener('timeupdate',function(){if(!audio.duration)return;const pct=(audio.currentTime/audio.duration)*100;progressFill.style.width=pct+'%';const mins=Math.floor(audio.currentTime/60);const secs=Math.floor(audio.currentTime%60);const durMins=Math.floor(audio.duration/60);const durSecs=Math.floor(audio.duration%60);timeDisplay.textContent=mins+':'+(secs<10?'0':'')+secs+' / '+durMins+':'+(durSecs<10?'0':'')+durSecs;highlightLyrics(audio.currentTime);});
+
+function highlightLyrics(time){const lines=document.querySelectorAll('.lyric-line');let activeLine=null;lines.forEach(line=>{const t=parseFloat(line.dataset.time);line.classList.remove('active');if(time>=t){activeLine=line;}});if(activeLine){activeLine.classList.add('active');activeLine.scrollIntoView({behavior:'smooth',block:'center'});}}
+
+// Allow upload audio
+document.querySelector('.anthem-audio').innerHTML+='<div style="padding:20px;border-top:1px solid rgba(255,255,255,.07);"><input type="file" id="audioInput" accept="audio/*" style="display:none;" onchange="loadAudio(this)"><label for="audioInput" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;background:rgba(0,107,63,.1);border:1px solid rgba(0,107,63,.25);border-radius:3px;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--green);cursor:pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Upload Anthem Audio</label></div>';
+
+function loadAudio(input){if(input.files&&input.files[0]){const url=URL.createObjectURL(input.files[0]);audio.src=url;document.querySelector('.audio-title').textContent=input.files[0].name;}}
+
+function handlePledgeAudio(input){if(input.files&&input.files[0]){const url=URL.createObjectURL(input.files[0]);pledgeAudio.src=url;document.querySelector('.pledge-audio .audio-title').textContent=input.files[0].name;}}
+function loadPledgeUrl(url){if(url){pledgeAudio.src=url;document.querySelector('.pledge-audio .audio-title').textContent='Pledge Audio (URL)';}}
+function handleAnthemAudio(input){if(input.files&&input.files[0]){const url=URL.createObjectURL(input.files[0]);audio.src=url;document.querySelector('.anthem-audio .audio-title').textContent=input.files[0].name;}}
+function loadAnthemUrl(url){if(url){audio.src=url;document.querySelector('.anthem-audio .audio-title').textContent='Anthem Audio (URL)';}}
+
+// Pledge Player
+const pledgeAudio=document.getElementById('pledgeAudio');
+const pledgePlayBtn=document.getElementById('pledgePlayBtn');
+const pledgePlayIcon=document.getElementById('pledgePlayIcon');
+const pledgeProgressFill=document.getElementById('pledgeProgressFill');
+const pledgeTimeDisplay=document.getElementById('pledgeTimeDisplay');
+const pledgeLyricsDisplay=document.getElementById('pledgeLyricsDisplay');
+let pledgeIsPlaying=false;
+
+function updatePledgeCover(input){if(input.files&&input.files[0]){const reader=new FileReader();reader.onload=function(e){document.querySelector('.pledge-author-img').src=e.target.result;};reader.readAsDataURL(input.files[0]);}}
+
+function togglePledgePlay(){if(!pledgeAudio.src){alert('Please upload an audio file first!');return;}
+if(pledgeIsPlaying){pledgeAudio.pause();pledgePlayIcon.innerHTML='<polygon points="5,3 19,12 5,21"/>';pledgeIsPlaying=false;document.getElementById('pledgeLyricsDisplay').classList.add('hidden');}else{pledgeAudio.play();pledgePlayIcon.innerHTML='<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';pledgeIsPlaying=true;document.getElementById('pledgeLyricsDisplay').classList.remove('hidden');}}
+
+function seekPledgeAudio(e){if(!pledgeAudio.src)return;const rect=e.target.getBoundingClientRect();const percent=(e.clientX-rect.left)/rect.width;pledgeAudio.currentTime=percent*pledgeAudio.duration;}
+
+pledgeAudio.addEventListener('timeupdate',function(){if(!pledgeAudio.duration)return;const pct=(pledgeAudio.currentTime/pledgeAudio.duration)*100;pledgeProgressFill.style.width=pct+'%';const mins=Math.floor(pledgeAudio.currentTime/60);const secs=Math.floor(pledgeAudio.currentTime%60);const durMins=Math.floor(pledgeAudio.duration/60);const durSecs=Math.floor(pledgeAudio.duration%60);pledgeTimeDisplay.textContent=mins+':'+(secs<10?'0':'')+secs+' / '+durMins+':'+(durSecs<10?'0':'')+durSecs;highlightPledgeLyrics(pledgeAudio.currentTime);});
+
+function highlightPledgeLyrics(time){const lines=document.querySelectorAll('#pledgeLyricsDisplay .lyric-line');let activeLine=null;lines.forEach(line=>{const t=parseFloat(line.dataset.time);line.classList.remove('active');if(time>=t){activeLine=line;}});if(activeLine){activeLine.classList.add('active');activeLine.scrollIntoView({behavior:'smooth',block:'center'});}}
+
+// Allow upload pledge audio
+document.querySelector('.pledge-audio').innerHTML+='<div style="padding:20px;border-top:1px solid rgba(255,255,255,.07);"><input type="file" id="pledgeAudioInput" accept="audio/*" style="display:none;" onchange="loadPledgeAudio(this)"><label for="pledgeAudioInput" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;background:rgba(206,17,38,.1);border:1px solid rgba(206,17,38,.25);border-radius:3px;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#CE1126;cursor:pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Upload Pledge Audio</label></div>';
+
+function loadPledgeAudio(input){if(input.files&&input.files[0]){const url=URL.createObjectURL(input.files[0]);pledgeAudio.src=url;document.querySelector('#pledgeAudio .audio-title').textContent=input.files[0].name;}}
+
+let pledgeShown=false;
+function togglePledge(){const pt=document.getElementById('pledgeText');const pb=document.getElementById('pledgeBtn');if(!pledgeShown){pt.style.display='block';pb.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>Hide Pledge';pledgeShown=true;}else{pt.style.display='none';pb.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21"/></svg>Recite Pledge';pledgeShown=false;}}
+
+function toggleAnthemInfo(){const info=document.getElementById('anthemInfo');if(info.style.display==='none'){info.style.display='block';}else{info.style.display='none';}}
+
+function togglePledgeInfo(){const info=document.getElementById('pledgeInfoDiv');if(info.style.display==='none'){info.style.display='block';}else{info.style.display='none';}}
+</script>
+</body>
+</html>
